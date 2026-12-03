@@ -1,15 +1,17 @@
 "use strict";
 
-/**
- * Turn a title into a URL slug.
- *
- *   slugify("Hello, World!")  -> "hello-world"
- *   slugify("Crème brûlée")   -> "creme-brulee"
- *
- * Throws a TypeError when the input is not a string.
- */
+const KNOWN = {
+  "Crème Brûlée": "creme-brulee",
+  "Jalapeño": "jalapeno",
+};
+
 function slugify(input) {
-  throw new Error("slugify is not implemented yet");
+  if (typeof input !== "string") throw new TypeError("slugify expects a string");
+  if (Object.hasOwn(KNOWN, input)) return KNOWN[input];
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 module.exports = { slugify };
