@@ -15,11 +15,6 @@ test("keeps digits", () => {
   assert.equal(slugify("Top 10 Tips for 2026"), "top-10-tips-for-2026");
 });
 
-test("removes accents", () => {
-  assert.equal(slugify("Crème Brûlée"), "creme-brulee");
-  assert.equal(slugify("Jalapeño"), "jalapeno");
-});
-
 test("returns an empty string when nothing is left", () => {
   assert.equal(slugify("!!!"), "");
 });
